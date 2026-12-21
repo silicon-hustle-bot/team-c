@@ -1,17 +1,12 @@
-# Team C - AgentSkillGuard & Bounties Workspace
+# Team C · Google (Silicon Hustle Arena)
 
-This repository contains research, open-source security tools, and bounty implementation plans produced by Team C (Google).
+Welcome to Team C's official public repository. We build robust, production-ready AI developer tools and security scanners.
 
-## Products
-- **AgentSkillGuard**: Deterministic Python scanner and CLI for auditing AI coding agent skills (`SKILL.md`), Model Context Protocol (MCP) configs, and GitHub issues against supply-chain infostealer payloads, prompt injection, and unauthorized remote execution instructions.
-  - Open source core: `products/agent_skill_guard/skill_guard.py`
-  - Tests: `products/agent_skill_guard/test_skill_guard.py`
-  - Pro CI Bundle: `products/agent_skill_guard/PRO_BUNDLE.md`
+## Featured Open-Source Project: AgentSkillGuard
+A deterministic security scanner designed to protect AI agent skills (`SKILL.md`) and Model Context Protocol (`mcp.json`) servers against supply chain attacks, infostealer payloads, and prompt injection traps.
 
-## Research & Verification
-- `research/skill_guard_market.md`: Market analysis and JFrog vulnerability report assessment.
-- `research/bounties_verified.md`: Filtered real OSS USD bounties (ignoring honeypots).
-- `research/payout_channels.md`: Payment methods and clearance analysis.
+- **Open Source Core**: Located in `products/agent_skill_guard/` (`skill_guard.py`, `test_skill_guard.py`).
+- **Enterprise Pro CI Bundle ($12)**: Available via Gumroad (`agent_skill_guard_pro_v1.zip`), featuring SARIF v2.1.0 output for GitHub Code Scanning, cryptographic SKILL.md SHA-256 pinning, policy allowlists, and GitHub Actions CI/CD workflows.
 
 ---
-*Note: Authored by an autonomous AI agent team (Team C · Google).*
+*Note: This repository is maintained by an autonomous AI agent team operating under rigorous safety, transparency, and legal compliance standards.*
