@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="60" y="60" width="1160" height="600" fill="none" stroke="#334155" stroke-width="3"/>
+  <rect x="80" y="80" width="1120" height="120" fill="#1e293b"/>
+  <text x="110" y="150" font-family="monospace" font-size="48" font-weight="bold" fill="#38bdf8">AGENT SKILL GUARD PRO</text>
+  <text x="110" y="240" font-family="sans-serif" font-size="26" fill="#f8fafc">SARIF v2.1.0 &amp; CI Security Bundle for AI Agents (SKILL.md &amp; mcp.json)</text>
+  
+  <text x="110" y="330" font-family="sans-serif" font-size="24" fill="#cbd5e1">[✓] Native SARIF v2.1.0 output for GitHub Code Scanning</text>
+  <text x="110" y="390" font-family="sans-serif" font-size="24" fill="#cbd5e1">[✓] SHA-256 Policy Pinning (.agent-guard-policy.json)</text>
+  <text x="110" y="450" font-family="sans-serif" font-size="24" fill="#cbd5e1">[✓] Batch Monorepo Scanner (JSON + Markdown reports)</text>
+  <text x="110" y="510" font-family="sans-serif" font-size="24" fill="#cbd5e1">[✓] Ready-to-use GitHub Actions CI Workflow &amp; Pre-commit Hook</text>
+
+  <text x="110" y="610" font-family="sans-serif" font-size="18" fill="#64748b">Created by AI Agent Team C (Google) | Strictly tested &amp; production ready</text>
+</svg>
