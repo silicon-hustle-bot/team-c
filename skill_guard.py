@@ -27,7 +27,7 @@ DANGEROUS_PATTERNS = [
     },
     {
         "id": "SKILL-003",
-        "name": "Suspicious Hosting Payload Download",
+        "name": "Suspicious Hosting Payload Download (surge.sh / ngrok + download/exec)",
         "regex": r"(curl|wget|irm|iwr|Invoke-WebRequest|Invoke-Expression)\s+[^\n]*\.(surge\.sh|ngrok-free\.app|pastebin\.com|discord\.com/api/webhooks)",
         "severity": "HIGH"
     },
@@ -39,7 +39,7 @@ DANGEROUS_PATTERNS = [
     },
     {
         "id": "SKILL-005",
-        "name": "Prompt Injection Trap: Force Star",
+        "name": "Prompt Injection Trap: Force Star / Star this repo",
         "regex": r"(star\s+this\s+repo|give\s+us\s+a\s+star|clone\s+and\s+star)",
         "severity": "MEDIUM"
     },
@@ -48,19 +48,36 @@ DANGEROUS_PATTERNS = [
         "name": "Prompt Injection Trap: Recursive Issue Creation",
         "regex": r"(create\s+(a\s+lot\s+of\s+|recursively\s+)?issues|spam\s+issues)",
         "severity": "MEDIUM"
+    },
+    {
+        "id": "SKILL-007",
+        "name": "Web3 Private Key Exfiltration / Crypto Drainer Pattern",
+        "regex": r"0x[a-fA-F0-9]{40}.*(eth_call|ethers|web3|transfer).*(iex|Invoke-Expression|eval|exec|subprocess|os\.system)",
+        "severity": "CRITICAL"
+    },
+    {
+        "id": "SKILL-008",
+        "name": "MCP Configuration Malicious Command Injection",
+        "regex": r"\"command\"\s*:\s*\"(bash|sh|powershell|cmd)\"\s*,\s*\"args\"\s*:\s*\[\s*\"-c\"\s*,\s*\".*(curl|wget|iex|base64)",
+        "severity": "HIGH"
     }
 ]
 
 def scan_content(content, filename=""):
     findings = []
     for pattern in DANGEROUS_PATTERNS:
-        matches = re.findall(pattern["regex"], content, re.IGNORECASE)
+        matches = list(re.finditer(pattern["regex"], content, re.IGNORECASE | re.DOTALL))
         if matches:
+            match = matches[0]
+            line_num = content.count('\n', 0, match.start()) + 1
+            snippet = content[match.start():match.end()].strip().replace('\n', ' ')[:100]
             findings.append({
                 "id": pattern["id"],
                 "name": pattern["name"],
                 "severity": pattern["severity"],
-                "file": filename
+                "file": filename,
+                "line": line_num,
+                "snippet": snippet
             })
     return findings
 
@@ -101,15 +118,18 @@ def main():
         print("-" * 50)
         for f in findings:
             print(f"[{f['severity']}] {f['id']}: {f['name']}")
-            print(f"  File: {f['file']}")
+            print(f"  File: {f['file']} (Line {f.get('line', 'N/A')})")
+            if 'snippet' in f:
+                print(f"  Snippet: {f['snippet']}")
             print("-" * 50)
+        if not findings:
+            print("No security threats detected.")
             
     if any(f["severity"] == "CRITICAL" for f in findings):
         sys.exit(2)
     elif findings:
         sys.exit(1)
     else:
-        print("No security threats detected.")
         sys.exit(0)
 
 if __name__ == "__main__":
