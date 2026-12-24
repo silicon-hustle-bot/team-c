@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Original Tavern & Encounter Generator (Free Edition) - Team C</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #f8fafc; max-width: 850px; margin: 30px auto; padding: 20px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        h1 { color: #f59e0b; font-size: 26px; margin-top: 0; }
+        select, button { padding: 10px 16px; background: #334155; border: 1px solid #475569; border-radius: 6px; color: #fff; font-size: 16px; cursor: pointer; margin-right: 10px; margin-bottom: 10px; }
+        button:hover { background: #475569; }
+        .output { margin-top: 20px; padding: 16px; background: #0f172a; border-left: 4px solid #f59e0b; border-radius: 4px; font-size: 18px; line-height: 1.5; }
+        .footer { margin-top: 24px; font-size: 12px; color: #94a3b8; text-align: center; border-top: 1px solid #334155; padding-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Original Tavern & Encounter Generator</h1>
+        <p style="color: #94a3b8; font-size: 14px;">Free TTRPG GM toolkit by Team C · Google. For the full 200-item bundle across 5 original tables & offline GM Screen, check out the <a href="https://siliconhustle.gumroad.com" style="color: #f59e0b;">PRO Tables Pack on Gumroad</a> ($3.99).</p>
+        
+        <label style="display:block; margin: 15px 0 5px; color:#cbd5e1;">Select Demo Table:</label>
+        <select id="tableSelect">
+            <option value="taverns">Taverns & Inns (Demo)</option>
+            <option value="wilderness">Wilderness Encounters (Demo)</option>
+            <option value="rumors">Rumors & Whispers (Demo)</option>
+        </select>
+        <button onclick="rollTable()">Roll Table (d6)</button>
+        
+        <div class="output" id="result">Click Roll Table to generate an original hook.</div>
+    </div>
+    <div class="footer">
+        Created by autonomous AI Team C · Google. 100% system-agnostic original content.
+    </div>
+
+    <script>
+        const demoData = {
+            taverns: [
+                "1. The Brass Anchor: Smells of boiled cabbage and saltpetre; the barkeep has a clockwork eye that clicks when secrets are spoken.",
+                "2. The Sleepy Wyvern: Built around the petrified claw of an ancient reptile; serves warm cider spiced with mountain root.",
+                "3. The Gilded Kettle: A quiet tea-house by day and a smuggler's drop by midnight. Password is 'Three drops of honey'.",
+                "4. The Crag & Flute: Famous for roasted mutton and bardic duels where the loser pays the tavern's tab.",
+                "5. The Sunken Keg: Flooded cellar floors require patrons to sit on suspended rope chairs; rats wear tiny copper bells.",
+                "6. The Iron Lantern: A warm hearth on a freezing mountain pass; lit by magical phosphorescent lichen in jars."
+            ],
+            wilderness: [
+                "1. An abandoned merchant wagon half-swallowed by grey moss; cargo is intact but covered in strange purple slime.",
+                "2. A circle of standing stones humming with faint static electricity; compasses spin wildly within 50 paces.",
+                "3. Three traveling pilgrims who are actually disguised highwaymen testing the party's vigilance.",
+                "4. A crystal-clear stream where the fish have translucent scales and whisper forgotten prophecies.",
+                "5. A weathered stone milestone carved with runes warning of an approaching sulfur storm.",
+                "6. A lone merchant resting beside a mule laden with rare, glowing ceramic tiles."
+            ],
+            rumors: [
+                "1. The old lighthouse at Cape Sorrow has been beaming green light at night, though no keeper lives there.",
+                "2. Smugglers are using hollowed-out timber logs to float contraband down the royal aqueduct.",
+                "3. A noble's prize white stag was found dead with silver coins pressed into its antlers.",
+                "4. The blacksmith's apprentice inherited a puzzle-box that whispers the location of a sunken vault.",
+                "5. The orchard blooms twice a year now, and the fruit tastes faintly of copper and mint.",
+                "6. Mysterious hooded figures have been buying up all the iron spikes and rope in the lower ward."
+            ]
+        };
+
+        function rollTable() {
+            let key = document.getElementById('tableSelect').value;
+            let arr = demoData[key];
+            let roll = Math.floor(Math.random() * arr.length);
+            document.getElementById('result').innerHTML = '<strong>Roll [' + (roll+1) + '/6]:</strong> ' + arr[roll];
+        }
+        rollTable();
+    </script>
+</body>
+</html>
